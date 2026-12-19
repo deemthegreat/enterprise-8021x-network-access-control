@@ -33,7 +33,7 @@ This case study follows an initially small side lab through an extended troubles
 - [Closeout](#08--closeout)
 - [Appendices](#appendices)
 - [Final reflection](#final-reflection)
-- [All 33 exhibits](docs/evidence-index.md)
+- [All 33 exhibits](./evidence-index.md)
 
 ## The investigation at a glance
 
@@ -219,19 +219,19 @@ sudo nmcli --ask connection up "8021X-LAB"
 
 Activating the connection repeatedly produced timeout or secrets-required errors. The link was up, yet the port remained Unauthorized. Dell showed Authenticator PAE Connecting or Held and backend Idle. The Fedora UI could display an incorrect-password message, even though that alone did not establish a bad credential.
 
-![Exhibit 001: Baseline: NetworkManager shows the ordinary wired Ethernet connection active; addresses and profile IDs removed.](images/001.png)
+![Exhibit 001: Baseline: NetworkManager shows the ordinary wired Ethernet connection active; addresses and profile IDs removed.](./001.png)
 
 *Exhibit 001 — Baseline: NetworkManager shows the ordinary wired Ethernet connection active; addresses and profile IDs removed.*
 
-![Exhibit 002: First graphical authentication dialog for the lab profile; the password input is empty.](images/002.png)
+![Exhibit 002: First graphical authentication dialog for the lab profile; the password input is empty.](./002.png)
 
 *Exhibit 002 — First graphical authentication dialog for the lab profile; the password input is empty.*
 
-![Exhibit 003: The wired interface waits for authentication, then loses connectivity; combined crops from the same photograph.](images/003.png)
+![Exhibit 003: The wired interface waits for authentication, then loses connectivity; combined crops from the same photograph.](./003.png)
 
 *Exhibit 003 — The wired interface waits for authentication, then loses connectivity; combined crops from the same photograph.*
 
-![Exhibit 004: A repeated attempt still shows connecting (need authentication).](images/004.png)
+![Exhibit 004: A repeated attempt still shows connecting (need authentication).](./004.png)
 
 *Exhibit 004 — A repeated attempt still shows connecting (need authentication).*
 
@@ -278,15 +278,15 @@ ping -c 4 192.0.2.31
 
 The initial multiline command had formatting/property errors. I re-entered the command cleanly and confirmed activation and successful ping. The switch stayed accessible when Fedora lost authentication because management was on the ThinkPad. This recovery pattern was reused during later retries. The following exhibits retain the original error and recovery evidence.
 
-![Exhibit 005: Early recovery command syntax errors, including invalid setting/property names; live network operands excluded.](images/005.png)
+![Exhibit 005: Early recovery command syntax errors, including invalid setting/property names; live network operands excluded.](./005.png)
 
 *Exhibit 005 — Early recovery command syntax errors, including invalid setting/property names; live network operands excluded.*
 
-![Exhibit 006: Recovery profile successfully activated and ping returned zero packet loss; separate excerpts from the same source.](images/006.png)
+![Exhibit 006: Recovery profile successfully activated and ping returned zero packet loss; separate excerpts from the same source.](./006.png)
 
 *Exhibit 006 — Recovery profile successfully activated and ping returned zero packet loss; separate excerpts from the same source.*
 
-![Exhibit 007: Original secrets-required error excerpt; interactive prompts and identifiers removed.](images/007.png)
+![Exhibit 007: Original secrets-required error excerpt; interactive prompts and identifiers removed.](./007.png)
 
 *Exhibit 007 — Original secrets-required error excerpt; interactive prompts and identifiers removed.*
 
@@ -403,39 +403,39 @@ sudo tshark -i <LAN_BRIDGE> -a duration:60 \
   -f "host 192.0.2.23 and udp port 1812" -w /tmp/lab-radius.pcapng
 ```
 
-![Exhibit 008: An activation attempt timed out after 90 seconds; all surrounding credentials and identifiers removed.](images/008.png)
+![Exhibit 008: An activation attempt timed out after 90 seconds; all surrounding credentials and identifiers removed.](./008.png)
 
 *Exhibit 008 — An activation attempt timed out after 90 seconds; all surrounding credentials and identifiers removed.*
 
-![Exhibit 009: A subsequent activation reported that secrets were required but not provided.](images/009.png)
+![Exhibit 009: A subsequent activation reported that secrets were required but not provided.](./009.png)
 
 *Exhibit 009 — A subsequent activation reported that secrets were required but not provided.*
 
-![Exhibit 010: NetworkManager records an association timeout, a request for new secrets and failure.](images/010.png)
+![Exhibit 010: NetworkManager records an association timeout, a request for new secrets and failure.](./010.png)
 
 *Exhibit 010 — NetworkManager records an association timeout, a request for new secrets and failure.*
 
-![Exhibit 011: NetworkManager records PEAP, inner MSCHAPv2 and the CA path followed by another association timeout.](images/011.png)
+![Exhibit 011: NetworkManager records PEAP, inner MSCHAPv2 and the CA path followed by another association timeout.](./011.png)
 
 *Exhibit 011 — NetworkManager records PEAP, inner MSCHAPv2 and the CA path followed by another association timeout.*
 
-![Exhibit 012: wpa_supplicant indicates EAP authentication began, selected PEAP, and failed.](images/012.png)
+![Exhibit 012: wpa_supplicant indicates EAP authentication began, selected PEAP, and failed.](./012.png)
 
 *Exhibit 012 — wpa_supplicant indicates EAP authentication began, selected PEAP, and failed.*
 
-![Exhibit 013: Repeated EAP start, proposed method, PEAP selection and authentication failure.](images/013.png)
+![Exhibit 013: Repeated EAP start, proposed method, PEAP selection and authentication failure.](./013.png)
 
 *Exhibit 013 — Repeated EAP start, proposed method, PEAP selection and authentication failure.*
 
-![Exhibit 014: Repeated EAP authentication failures; only the diagnostic-message column is retained.](images/014.png)
+![Exhibit 014: Repeated EAP authentication failures; only the diagnostic-message column is retained.](./014.png)
 
 *Exhibit 014 — Repeated EAP authentication failures; only the diagnostic-message column is retained.*
 
-![Exhibit 015: The wpa_supplicant service is active and running; process and invocation identifiers excluded.](images/015.png)
+![Exhibit 015: The wpa_supplicant service is active and running; process and invocation identifiers excluded.](./015.png)
 
 *Exhibit 015 — The wpa_supplicant service is active and running; process and invocation identifiers excluded.*
 
-![Exhibit 016: NetworkManager again records the timeout, no available agent and activation failure.](images/016.png)
+![Exhibit 016: NetworkManager again records the timeout, no available agent and activation failure.](./016.png)
 
 *Exhibit 016 — NetworkManager again records the timeout, no available agent and activation failure.*
 
@@ -448,11 +448,11 @@ sudo timeout 90 tcpdump -ni enp1s0 -s 0 -w /tmp/lab-eapol.pcap ether proto 0x888
 sudo tcpdump -nn -vv -r /tmp/lab-eapol.pcap
 ```
 
-![Exhibit 017: EAPOL packet-capture excerpt: 21 packets captured, zero dropped by kernel; EAP request/response fragment types retained, identity and IDs excluded.](images/017.png)
+![Exhibit 017: EAPOL packet-capture excerpt: 21 packets captured, zero dropped by kernel; EAP request/response fragment types retained, identity and IDs excluded.](./017.png)
 
 *Exhibit 017 — EAPOL packet-capture excerpt: 21 packets captured, zero dropped by kernel; EAP request/response fragment types retained, identity and IDs excluded.*
 
-![Exhibit 018: Wireshark package installation prompt. Non-root capture authorization was not required; keep least privilege.](images/018.png)
+![Exhibit 018: Wireshark package installation prompt. Non-root capture authorization was not required; keep least privilege.](./018.png)
 
 *Exhibit 018 — Wireshark package installation prompt. Non-root capture authorization was not required; keep least privilege.*
 
@@ -580,11 +580,11 @@ A fresh matching key was configured privately on both sides, FreeRADIUS was rest
 
 After the unsuccessful terminal activations, I tried the Fedora graphical network settings. The ordinary Wired connection 1 had accidentally retained 802.1X settings as well as the dedicated profile, so the two configurations were separated. The recovery connection contained no 802.1X settings.
 
-![Exhibit 019: Ordinary profile had 802.1X enabled before cleanup.](images/019.png)
+![Exhibit 019: Ordinary profile had 802.1X enabled before cleanup.](./019.png)
 
 *Exhibit 019 — Ordinary profile had 802.1X enabled before cleanup.*
 
-![Exhibit 020: Dedicated profile: PEAP, CA file and MSCHAPv2; account fields removed.](images/020.png)
+![Exhibit 020: Dedicated profile: PEAP, CA file and MSCHAPv2; account fields removed.](./020.png)
 
 *Exhibit 020 — Dedicated profile: PEAP, CA file and MSCHAPv2; account fields removed.*
 
@@ -611,15 +611,15 @@ I privately checked the original account entry in the files authorize configurat
 
 After hours of retries, I checked the platform inventory instead of changing the endpoint again. The switch and both flash images were running old firmware 3.2.1.3. Dell offered a later 6200 Series package, version 3.3.18.1 A43, released February 25, 2019. I downloaded the model-compatible package and read its included instructions for upgrading from 3.x, not 2.x.
 
-![Exhibit 021: Dell 6200 series firmware product page; checksum portion excluded.](images/021.png)
+![Exhibit 021: Dell 6200 series firmware product page; checksum portion excluded.](./021.png)
 
 *Exhibit 021 — Dell 6200 series firmware product page; checksum portion excluded.*
 
-![Exhibit 022: PowerConnect 6248 selected in the vendor download flow.](images/022.png)
+![Exhibit 022: PowerConnect 6248 selected in the vendor download flow.](./022.png)
 
 *Exhibit 022 — PowerConnect 6248 selected in the vendor download flow.*
 
-![Exhibit 023: Vendor package detail: release 3.3.18.1 and distinct upgrade guides.](images/023.png)
+![Exhibit 023: Vendor package detail: release 3.3.18.1 and distinct upgrade guides.](./023.png)
 
 *Exhibit 023 — Vendor package detail: release 3.3.18.1 and distinct upgrade guides.*
 
@@ -656,11 +656,11 @@ New-Item -ItemType Directory -Path "C:\TFTP-Root" -Force
 
 The initial UDP endpoint query found no UDP 69 listener. I launched Tftpd64, selected the TFTP Server tab, chose the authorized LAN interface, and verified a listener appeared. The firewall rule was restricted to the TFTP program and the lab switch source; firewall-wide disablement was not required.
 
-![Exhibit 024: Tftpd64 application before transfer; network adapter address excluded.](images/024.png)
+![Exhibit 024: Tftpd64 application before transfer; network adapter address excluded.](./024.png)
 
 *Exhibit 024 — Tftpd64 application before transfer; network adapter address excluded.*
 
-![Exhibit 025: Settings > TFTP: base directory and Standard mode.](images/025.png)
+![Exhibit 025: Settings > TFTP: base directory and Standard mode.](./025.png)
 
 *Exhibit 025 — Settings > TFTP: base directory and Standard mode.*
 
@@ -693,7 +693,7 @@ Get-ChildItem "C:\TFTP-Root" | Select-Object Name,Length
 
 The backup was successful: 4,070 bytes. I checked the configuration locally for the management and RADIUS server statements without embedding the file. The extracted firmware file was not initially in the root directory, so I moved the correct .stk from the extracted Dell package into the TFTP root and verified its name and byte count.
 
-![Exhibit 026: Extracted package: firmware, 3.x/2.x upgrade guides, release notes and MIB archive. Personal sidebar excluded.](images/026.png)
+![Exhibit 026: Extracted package: firmware, 3.x/2.x upgrade guides, release notes and MIB archive. Personal sidebar excluded.](./026.png)
 
 *Exhibit 026 — Extracted package: firmware, 3.x/2.x upgrade guides, release notes and MIB archive. Personal sidebar excluded.*
 
@@ -728,7 +728,7 @@ update bootcode
 
 Because the upgrade had begun over SSH, I connected the serial cable as a recovery path. On the ThinkPad I opened PuTTY, selected Serial, selected the recognized COM port, configured the serial settings and opened the console. The console prompt returned after the update; no power interruption was used.
 
-![Exhibit 027: Actual PuTTY serial console, cropped to the terminal window.](images/027.png)
+![Exhibit 027: Actual PuTTY serial console, cropped to the terminal window.](./027.png)
 
 *Exhibit 027 — Actual PuTTY serial console, cropped to the terminal window.*
 
@@ -784,7 +784,7 @@ exit
 sudo nmcli --ask connection up "8021X-LAB" ifname enp1s0
 ```
 
-![Exhibit 028: Original terminal success message, isolated from prior credential prompts.](images/028.png)
+![Exhibit 028: Original terminal success message, isolated from prior credential prompts.](./028.png)
 
 *Exhibit 028 — Original terminal success message, isolated from prior credential prompts.*
 
@@ -912,7 +912,7 @@ Port      Admin Mode    Oper Mode
 1/g8      auto          Authorized
 ```
 
-![Exhibit 029: Original archive repeats Exhibit 017 verbatim. This is the same earlier EAPOL capture, not a second-client result. Retained to account for every archived image.](images/029.png)
+![Exhibit 029: Original archive repeats Exhibit 017 verbatim. This is the same earlier EAPOL capture, not a second-client result. Retained to account for every archived image.](./029.png)
 
 *Exhibit 029 — Original archive repeats Exhibit 017 verbatim. This is the same earlier EAPOL capture, not a second-client result. Retained to account for every archived image.*
 
@@ -1025,7 +1025,7 @@ show ip https
 show clock
 ```
 
-![Exhibit 030: Modern browser rejected the switch HTTPS protocol/cipher; management address removed.](images/030.png)
+![Exhibit 030: Modern browser rejected the switch HTTPS protocol/cipher; management address removed.](./030.png)
 
 *Exhibit 030 — Modern browser rejected the switch HTTPS protocol/cipher; management address removed.*
 
@@ -1051,7 +1051,7 @@ The diagnostic negotiated TLS 1.0 with DHE-RSA-AES256-SHA, a 1024-bit ephemeral 
 
 A temporary HTTP management session on the isolated lab management path was used solely to inspect the switch GUI. This is not equivalent to secure HTTPS and should not be a permanent configuration. The exact enablement command and live address are omitted from the public edition. The recommended final action is to disable plaintext management and retain the authorized CLI path; the record does not establish that the final cleanup was executed.
 
-![Exhibit 031: Dell management interface device overview, with address/sidebar excluded.](images/031.png)
+![Exhibit 031: Dell management interface device overview, with address/sidebar excluded.](./031.png)
 
 *Exhibit 031 — Dell management interface device overview, with address/sidebar excluded.*
 
@@ -1059,11 +1059,11 @@ A temporary HTTP management session on the isolated lab management path was used
 
 Open the switch management interface locally. Sign in using authorized administrative credentials entered privately. Navigate Switching > Network Security > Dot1x Authentication. Open the authentication table and review the two test rows. Then select Authenticated Users and confirm both physical ports appear.
 
-![Exhibit 032: Original graphical table: lab ports 1/g7 and 1/g8 in Automode, currently Authorized.](images/032.png)
+![Exhibit 032: Original graphical table: lab ports 1/g7 and 1/g8 in Automode, currently Authorized.](./032.png)
 
 *Exhibit 032 — Original graphical table: lab ports 1/g7 and 1/g8 in Automode, currently Authorized.*
 
-![Exhibit 033: Authenticated Users: two active session rows for the protected ports. Identity values permanently masked.](images/033.png)
+![Exhibit 033: Authenticated Users: two active session rows for the protected ports. Identity values permanently masked.](./033.png)
 
 *Exhibit 033 — Authenticated Users: two active session rows for the protected ports. Identity values permanently masked.*
 
