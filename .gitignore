@@ -1,0 +1,18 @@
+# Do not commit sensitive lab material
+*.pcap
+*.pcapng
+*.cap
+*.log
+*.cfg
+*.key
+*.pem
+*.p12
+*.pfx
+*.stk
+*.tar
+*.tar.gz
+*.zip
+.env*
+private/
+raw/
+backups/
